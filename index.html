@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prisma: Soal Kontekstual</title>
+<style>
+:root{--a1:#1f5fbf;--a2:#1b3f8f}
+:root{--bg:#f5f6fb;--sf:#fff;--tx:#1b2433;--mu:#5d6b82;--bd:#e1e5ef;--ac:var(--a1);--ac2:color-mix(in srgb,var(--a1) 11%,#fff);--ok:#177a43;--okb:#e3f6ea;--no:#c2255c;--nob:#fde8ef;--wn:#8a5b00;--wnb:#fff4d6;--sh:0 6px 20px rgba(30,40,80,.08);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10131d;--sf:#1a2030;--tx:#e8ecf5;--mu:#9aa6bd;--bd:#2b3449;--ac:color-mix(in srgb,var(--a1) 45%,#fff);--ac2:color-mix(in srgb,var(--a1) 28%,#1a2030);--ok:#4cd08a;--okb:#16301f;--no:#ff7aa8;--nob:#3a1a28;--wn:#f0c25a;--wnb:#3a3015;--sh:0 6px 20px rgba(0,0,0,.35);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 380px at 50% -120px,var(--ac2),transparent) no-repeat,var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh}
+#app{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0 12px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mu);background:var(--sf);border:1px solid var(--bd);border-radius:99px;padding:6px 14px;font-size:.87rem;font-weight:600}
+nav a.on{background:var(--a1);border-color:var(--a1);color:#fff}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-radius:22px;padding:24px 22px;box-shadow:var(--sh)}
+.hero h1{margin:2px 0 6px;font-size:1.75rem;line-height:1.2}.hero p{margin:0;max-width:30em}
+.hero small{font-weight:700;letter-spacing:.03em}
+.hero svg{position:absolute;right:-12px;top:-8px;width:150px;opacity:.22;pointer-events:none}
+.stats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stats span{background:rgba(0,0,0,.18);border-radius:12px;padding:6px 14px;font-size:.84rem}.stats b{display:block;font-size:1.25rem;line-height:1.3}
+h1{font-size:1.4rem;margin:.4rem 0}h2{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.m{color:var(--mu);margin:.1rem 0 .6rem;font-size:.9rem}
+.g{display:grid;gap:12px}
+.c{display:flex;align-items:center;gap:14px;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px;color:inherit;text-decoration:none;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+.c:hover{transform:translateY(-2px);border-color:var(--ac)}
+.num{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.c div{flex:1;min-width:0}.c strong{display:block}.c small{color:var(--mu)}
+.b{font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--ac2);color:var(--ac);text-align:center}
+.b.ok{background:var(--okb);color:var(--ok)}.b.w{background:var(--wnb);color:var(--wn)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{border:1.5px solid var(--a1);background:var(--a1);color:#fff;border-radius:12px;padding:10px 18px;font-weight:700;text-decoration:none}
+.btn.s{background:transparent;color:var(--ac);border-color:var(--ac)}.btn:disabled{opacity:.35;cursor:default}
+.lnk{color:var(--ac);padding:6px 0;font-weight:700;text-decoration:none}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:14px 0;box-shadow:var(--sh)}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+@media(min-width:560px){.chips{grid-template-columns:repeat(10,1fr)}}
+.chip{height:36px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font-weight:700}
+.chip.d{background:var(--ac2);border-color:var(--ac);color:var(--ac)}.chip.cu{background:var(--a1);color:#fff;border-color:var(--a1)}
+.pg{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.pg i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.q{font-size:1.08rem;font-weight:600;margin:0 0 14px}
+.o{display:flex;gap:12px;width:100%;text-align:left;background:var(--sf);color:var(--tx);border:1.5px solid var(--bd);border-radius:13px;padding:11px 12px;margin:9px 0;align-items:center}
+button.o:hover{border-color:var(--ac)}
+.o b{flex:none;width:30px;height:30px;border-radius:9px;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-size:.85rem}
+.o.sel{border-color:var(--ac);background:var(--ac2)}.o.sel b{background:var(--a1);color:#fff}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.no{border-color:var(--no);background:var(--nob)}
+.sv{font-size:.8rem;color:var(--ok)}
+.warn{background:var(--wnb);color:var(--wn);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:.92rem}
+.sc{text-align:center}
+.ring{width:150px;height:150px;margin:10px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--v)*1%),var(--bd) 0)}
+.ring span{width:122px;height:122px;border-radius:50%;background:var(--sf);display:grid;place-items:center;font-size:2.8rem;font-weight:800;color:var(--ac)}
+.ex{font-size:.92rem;background:var(--ac2);border-radius:11px;padding:10px 12px;margin-top:10px}
+.tag{font-size:.82rem;font-weight:700}.tag.ok{color:var(--ok)}.tag.no{color:var(--no)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.hr{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:13px;padding:10px 14px;margin:8px 0}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const KEY='lsk:prisma:',mem={};
+const st={get(k){try{const v=localStorage.getItem(KEY+k);return v?JSON.parse(v):null}catch(e){return mem[k]?JSON.parse(mem[k]):null}},
+set(k,v){const s=JSON.stringify(v);try{localStorage.setItem(KEY+k,s)}catch(e){mem[k]=s}},
+del(k){try{localStorage.removeItem(KEY+k)}catch(e){}delete mem[k]}};
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function seed(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const F=n=>{n=Math.round(n*100)/100;let[i,d]=String(n).split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return d?i+','+d:i};
+const Q=(q,a,w,e,u='',p='')=>{a=Math.round(a*100)/100;const ws=[];w.forEach(x=>{x=Math.round(x*100)/100;if(x>0&&x!==a&&!ws.includes(x))ws.push(x)});
+for(let k=1;ws.length<3&&k<60;k++){const c=Math.round(a+k*Math.max(1,a*.1));if(c!==a&&!ws.includes(c))ws.push(c)}
+return{q,a:p+F(a)+u,w:ws.slice(0,3).map(x=>p+F(x)+u),e}};
+const SUB='kontekstual',TITLE='Soal Kontekstual',DESC='Masalah sehari-hari yang melibatkan prisma.',PAGES=[["unsur", "Unsur-unsur", "Prisma_Unsur.html"], ["luas", "Luas Permukaan", "Prisma_Luas_Permukaan.html"], ["volume", "Volume", "Prisma_Volume.html"], ["kontekstual", "Soal Kontekstual", "Prisma_Kontekstual.html"]];
+const G=[
+({Z})=>{const[a,h,p]=Z([[4,3,5],[4,3,6],[6,4,6],[6,4,8],[8,3,8],[8,5,10]]),V=a*h*p/2;return Q(`Sebuah tenda berbentuk prisma segitiga. Bagian depannya berbentuk segitiga sama kaki dengan alas ${a} m dan tinggi ${h} m, dan panjang tenda ${p} m. Volume udara di dalam tenda adalah…`,V,[a*h*p,a*h/2+p,a+h+p],`V = luas alas × panjang = (½ × ${a} × ${h}) × ${p} = ${a*h/2} × ${p} = ${F(V)} m³`,' m³')},
+({R})=>{const k=R(1,2),p=R(4,10),L=10*k*p+24*k*k;return Q(`Sebuah tenda berbentuk prisma segitiga. Bagian depan dan belakangnya segitiga sama kaki dengan alas ${6*k} m, tinggi ${4*k} m, dan sisi miring ${5*k} m. Panjang tenda ${p} m. Luas kain minimal untuk menutup tenda (tanpa alas lantai) adalah…`,L,[10*k*p+12*k*k,10*k*p+24*k*k+6*k*p,5*k*p+24*k*k],`Dua sisi miring: 2 × (${5*k} × ${p}) = ${10*k*p} m². Dua segitiga: 2 × (½ × ${6*k} × ${4*k}) = ${24*k*k} m². Total = ${F(L)} m²`,' m²')},
+({Z,R})=>{const k=Z([2,3,4,5,6,8]),t=R(10,25),L=12*k*k+12*k*t;return Q(`Kemasan cokelat berbentuk prisma tegak dengan alas segitiga siku-siku bersisi ${3*k} cm, ${4*k} cm, dan ${5*k} cm. Tinggi kemasan ${t} cm. Luas karton minimal untuk membuat kemasan tersebut adalah…`,L,[6*k*k+12*k*t,12*k*k+6*k*t,12*k*t],`La = ½ × ${3*k} × ${4*k} = ${6*k*k} cm². Keliling alas = ${12*k} cm. L = 2 × ${6*k*k} + ${12*k} × ${t} = ${F(L)} cm²`,' cm²')},
+({Z})=>{const[a,b,t]=Z([[30,40,100],[40,30,120],[60,80,100],[60,80,150],[80,60,200],[90,120,200]]),V=a*b*t/2,x=V/1000;return Q(`Tempat pakan ternak berbentuk prisma tegak dengan alas segitiga siku-siku yang sisi siku-sikunya ${a} cm dan ${b} cm, serta panjang ${t} cm. Kapasitas tempat pakan tersebut adalah … liter. (1 liter = 1.000 cm³)`,x,[a*b*t/1000,V/100,x*10],`V = (½ × ${a} × ${b}) × ${t} = ${F(V)} cm³ = ${F(x)} liter`,' liter')},
+({Z,R})=>{const[a,b,h,t]=Z([[4,6,3,10],[5,9,4,10],[6,10,5,12],[8,12,6,10],[10,14,6,15],[12,16,8,20]]),e=[5,10,12,15,20][R(0,4)],V=(a+b)*h*t/2,k=Math.ceil(V/e);return Q(`Sebuah bak berbentuk prisma tegak dengan alas trapesium (sisi sejajar ${a} dm dan ${b} dm, tinggi trapesium ${h} dm) dan tinggi bak ${t} dm. Bak diisi penuh menggunakan ember berkapasitas ${e} liter. Banyak ember minimal yang dibutuhkan adalah…`,k,[Math.floor(V/e),k+1,Math.ceil(V/(2*e))],`V = ½ × (${a} + ${b}) × ${h} × ${t} = ${F(V)} dm³ = ${F(V)} liter. Ember = ${F(V)} ÷ ${e} = ${F(V/e)} → dibulatkan ke atas menjadi ${k} ember`,' ember')},
+({R,Z})=>{const k=R(1,2),t=R(2,6),c=[15000,20000,25000,30000][R(0,3)],L=12*k*k+12*k*t;return Q(`Sebuah peti kayu berbentuk prisma tegak dengan alas segitiga siku-siku bersisi ${3*k} m, ${4*k} m, dan ${5*k} m, serta tinggi ${t} m. Seluruh permukaan luar peti dicat dengan biaya Rp${F(c)} per m². Total biaya pengecatan adalah…`,L*c,[(6*k*k+12*k*t)*c,(12*k*k+6*k*t)*c,12*k*t*c],`L = 2 × ${6*k*k} + ${12*k} × ${t} = ${F(L)} m². Biaya = ${F(L)} × ${F(c)} = Rp${F(L*c)}`,'','Rp ')},
+({R})=>{const k=R(2,5),t=R(10,20),r=R(5,30),u=24*k+3*t,X=u+r;return Q(`Kerangka prisma tegak beralas segitiga siku-siku (sisi ${3*k} cm, ${4*k} cm, ${5*k} cm) dengan tinggi ${t} cm dibuat dari kawat sepanjang ${X} cm. Sisa kawat setelah kerangka selesai dibuat adalah…`,r,[X-(12*k+3*t),X-(24*k+t),X-u+k],`Kawat terpakai = 2 × ${12*k} + 3 × ${t} = ${u} cm. Sisa = ${X} − ${u} = ${r} cm`,' cm')},
+({R})=>{const a=R(1,2)*6,b=R(4,10),t=R(10,20),V=a*b*t/2,x=V*2/3;return Q(`Sebuah wadah berbentuk prisma tegak dengan alas segitiga siku-siku yang sisi siku-sikunya ${a} cm dan ${b} cm, serta tinggi ${t} cm. Wadah tersebut terisi air ⅔ bagian. Volume air dalam wadah adalah…`,x,[V,V/3,V*2],`V wadah = ½ × ${a} × ${b} × ${t} = ${F(V)} cm³. Volume air = ⅔ × ${F(V)} = ${F(x)} cm³`,' cm³')},
+({R})=>{const k=R(1,2),p=R(8,15),n=R(20,25),A=10*k*p;return Q(`Atap sebuah rumah berbentuk prisma segitiga. Bagian depannya berupa segitiga sama kaki dengan alas ${6*k} m, tinggi ${4*k} m, dan sisi miring ${5*k} m, sedangkan panjang rumah ${p} m. Setiap 1 m² atap membutuhkan ${n} genteng. Banyak genteng yang dibutuhkan adalah…`,A*n,[A*n/2,(A+24*k*k)*n,A+n],`Atap terdiri atas 2 bidang miring: 2 × (${5*k} × ${p}) = ${A} m². Genteng = ${A} × ${n} = ${F(A*n)} buah`,' buah')},
+({R})=>{const p=R(6,12),l=2*R(2,5),t=R(4,8),h=R(2,5),V=p*l*t+l*h*p/2;return Q(`Sebuah rumah mainan terdiri atas balok berukuran panjang ${p} cm, lebar ${l} cm, dan tinggi ${t} cm, dengan atap berbentuk prisma segitiga di atasnya. Alas segitiga atap adalah lebar balok (${l} cm) dan tingginya ${h} cm, sedangkan panjang atap sama dengan panjang balok. Volume seluruh rumah mainan adalah…`,V,[p*l*t,p*l*t+l*h*p,p*l*t+l+h+p],`Volume balok = ${p} × ${l} × ${t} = ${p*l*t} cm³. Volume atap = ½ × ${l} × ${h} × ${p} = ${l*h*p/2} cm³. Total = ${F(V)} cm³`,' cm³')}
+];
+const X=[
+({R})=>{const a=1,b=R(2,3),p=2*R(5,12),l=R(4,10),V=(a+b)*p*l/2;return Q(`Sebuah kolam renang panjangnya ${p} m dan lebarnya ${l} m. Dasarnya miring rata, dari kedalaman ${a} m hingga ${b} m. Volume air saat kolam penuh adalah…`,V,[b*p*l,(a+b)*p*l,a*p*l],`Kolam berbentuk prisma trapesium: V = ½ × (${a} + ${b}) × ${p} × ${l} = ${F(V)} m³`,' m³')},
+({R})=>{const a=10*R(2,5),b=R(4,9),t=10,V=a*b*t/2,d=[5,10][R(0,1)],m=V/d;return Q(`Bak air berbentuk prisma segitiga siku-siku dengan sisi siku-siku ${a} dm dan ${b} dm serta panjang ${t} dm. Bak kosong diisi dengan debit ${d} liter per menit. Waktu sampai bak penuh adalah…`,m,[2*m,V,m+d],`V = ${F(V)} liter. Waktu = ${F(V)} ÷ ${d} = ${F(m)} menit`,' menit')},
+({R})=>{const a=R(3,5),b=R(4,6),h=R(8,12),x=R(3,6),y=R(2,5),z=R(2,3),n=2*x*y*z;return Q(`Cokelat dikemas dalam prisma segitiga siku-siku (sisi siku-siku ${a} cm dan ${b} cm, panjang ${h} cm). Banyak kemasan yang dapat disusun penuh dalam dus ${a*x} cm × ${b*y} cm × ${h*z} cm adalah…`,n,[n/2,2*n,x*y+z],`Dua prisma membentuk satu balok ${a} × ${b} × ${h}. Banyak = ${x} × ${y} × ${z} × 2 = ${n}`,' kemasan')},
+({R,pk})=>{const k=R(1,pk-3),p=R(4,8),c=[20000,25000,30000][R(0,2)],L=24*k*k+16*k*p;return Q(`Tenda prisma segitiga memiliki bagian depan segitiga sama kaki (alas ${6*k} m, tinggi ${4*k} m, sisi miring ${5*k} m) dan panjang ${p} m. Seluruh permukaan, termasuk lantai, dibuat dari kain seharga Rp${F(c)} per m². Biaya kain adalah…`,L*c,[(24*k*k+10*k*p)*c,(12*k*k+16*k*p)*c,12*k*k*p*c],`L = ${24*k*k} + ${16*k} × ${p} = ${F(L)} m². Biaya = Rp${F(L*c)}`,'','Rp ')},
+({R})=>{const p=10*R(5,9),l=10*R(3,4),t=10*R(3,5),L=p*l+2*p*t+2*l*t;return Q(`Sebuah akuarium tanpa tutup berbentuk prisma segi empat berukuran ${p} cm × ${l} cm × ${t} cm (tinggi ${t} cm). Luas kaca yang dibutuhkan adalah…`,L,[L+p*l,2*p*t+2*l*t,p*l*t],`L = ${p*l} + 2 × ${p*t} + 2 × ${l*t} = ${F(L)} cm²`,' cm²')},
+({R})=>{const a=10*R(2,4),h=10*R(1,2),p=R(3,8),V=a*h*p*100/2,x=V/1000;return Q(`Talang air berbentuk prisma segitiga. Penampangnya memiliki alas ${a} cm dan tinggi ${h} cm, panjang talang ${p} m. Air yang dapat ditampung adalah…`,x,[2*x,x/100,x*10],`V = ½ × ${a} × ${h} × ${p*100} = ${F(V)} cm³ = ${F(x)} liter`,' liter')},
+({R})=>{const a=2*R(2,4),b=R(3,6),t=R(10,20),r=[2,3,8][R(0,2)],V=a*b*t/2;return Q(`Batang logam berbentuk prisma segitiga siku-siku dengan sisi siku-siku ${a} cm dan ${b} cm serta panjang ${t} cm. Jika setiap 1 cm³ logam beratnya ${r} gram, berat batang tersebut adalah…`,V*r,[2*V*r,V,V+r],`V = ${F(V)} cm³. Berat = ${F(V)} × ${r} = ${F(V*r)} gram`,' gram')},
+({R,pk})=>{const k=R(pk-3,pk-1),t=R(10,15),n=10*R(2,5),L=12*k*k+12*k*t;return Q(`Pengrajin membuat ${n} kotak kado berbentuk prisma segitiga siku-siku (sisi ${3*k} cm, ${4*k} cm, ${5*k} cm; tinggi ${t} cm). Luas karton minimal seluruhnya adalah…`,L*n,[(6*k*k+12*k*t)*n,12*k*t*n,L],`Satu kotak = ${F(L)} cm². Total = ${F(L)} × ${n} = ${F(L*n)} cm²`,' cm²')},
+({R})=>{const a=R(1,2),b=a+2,h=2,p=5*R(5,12)+1,c=[4,5,6][R(0,2)],V=(a+b)*h*p/2,n=Math.ceil(V/c);return Q(`Parit berpenampang trapesium (lebar atas ${b} m, lebar bawah ${a} m, dalam ${h} m) digali sepanjang ${p} m. Tanah galian diangkut truk berkapasitas ${c} m³. Banyak perjalanan truk paling sedikit adalah…`,n,[Math.floor(V/c)===n?n-1:Math.floor(V/c),n+1,2*n],`V = ½ × (${a} + ${b}) × ${h} × ${p} = ${F(V)} m³. ${F(V)} ÷ ${c} = ${F(V/c)}, sehingga perlu ${n} kali`,' kali')},
+({R})=>{const s=R(4,9),t=R(10,20),L=(3*s+1)*t;return Q(`Label dililitkan pada seluruh sisi tegak kemasan prisma segitiga sama sisi (sisi ${s} cm, tinggi ${t} cm), dengan tambahan 1 cm pada lebar label untuk lem. Luas label adalah…`,L,[3*s*t,(3*s+1)*(t+1),s*t+1],`Lebar label = 3 × ${s} + 1 = ${3*s+1} cm. Luas = ${3*s+1} × ${t} = ${F(L)} cm²`,' cm²')}
+];
+const SETS=(pk,R,Z)=>(pk>3?X:G).map(g=>g({R,Z,pk}));
+function build(pk){
+const rnd=rng(seed('prismakontekstual'+pk)),R=(a,b)=>a+Math.floor(rnd()*(b-a+1)),Z=a=>a[(pk-1)*2+R(0,1)];
+return SETS(pk,R,Z).map(x=>{const o=[x.a,...x.w];for(let i=3;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return{q:x.q,o,a:o.indexOf(x.a),e:x.e}})}
+const $app=document.getElementById('app'),show=h=>{$app.innerHTML=nav()+h;try{scrollTo(0,0)}catch(e){}};
+let cur=null,hw=0;
+const nav=()=>`<nav>${PAGES.map(([id,nm,f])=>`<a href="${f}" class="${id==SUB?'on':''}">${nm}</a>`).join('')}</nav>`;
+const when=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const hist=()=>(st.get('h')||[]).filter(x=>x.s==SUB);
+const ART='<svg viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M15 95L40 45L65 95ZM55 70L80 20L105 70ZM15 95L55 70M40 45L80 20M65 95L105 70"/></svg>';
+function route(){const h=location.hash.slice(1);hw=0;if(h=='riwayat')return showHist();if(/^[1-5]$/.test(h))return openQ(+h);showHome()}
+function showHome(){cur=null;const H=hist(),done=new Set(H.map(x=>x.p)).size,best=H.length?Math.max(...H.map(x=>x.sc)):'–';
+let h=`<header class=hero>${ART}<small>Bangun Ruang Sisi Datar · Kelas VIII</small><h1>Prisma: ${TITLE}</h1><p>${DESC}</p><div class=stats><span><b>${done}/5</b>paket selesai</span><span><b>${best}</b>skor terbaik</span></div></header>
+<div class=bar><h2>Pilih paket</h2><a class=lnk href="#riwayat">Riwayat (${H.length})</a></div><div class=g>`;
+[1,2,3,4,5].forEach(p=>{const d=st.get('d:'+SUB+p),b=H.filter(x=>x.p==p).reduce((m,x)=>Math.max(m,x.sc),-1),
+tag=d?`<span class="b w">Lanjutkan ${d.a.filter(x=>x!==null).length}/10</span>`:b>=0?`<span class="b ok">Skor ${b}</span>`:`<span class=b>Mulai →</span>`;
+h+=`<a class=c href="#${p}"><span class=num>${p}</span><div><strong>Paket ${p}</strong><small>10 soal pilihan ganda${p>3?' · soal baru':''}</small></div>${tag}</a>`});
+show(h+'</div><p class=m style="margin-top:16px">Jawabanmu tersimpan otomatis di perangkat ini.</p>')}
+function openQ(p){const d=st.get('d:'+SUB+p);cur={p,qs:build(p),a:d&&d.a&&d.a.length==10?d.a:Array(10).fill(null),i:d?Math.min(d.i||0,9):0,warn:0};drawQ()}
+function save(){st.set('d:'+SUB+cur.p,{a:cur.a,i:cur.i})}
+function pick(j){cur.a[cur.i]=j;cur.warn=0;save();redraw()}
+function go(i){cur.i=i;cur.warn=0;save();drawQ()}
+function redraw(){const y=scrollY;drawQ();scrollTo(0,y)}
+function drawQ(){const{p,qs,a,i}=cur,q=qs[i],n=a.filter(x=>x!==null).length;
+let h=`<div class=bar><a class=lnk href="#">← Daftar paket</a><span class=sv>Tersimpan otomatis ✓</span></div><h1>${TITLE} · Paket ${p}</h1>
+<div class=m>Terjawab ${n} dari 10</div><div class=pg><i style="width:${n*10}%"></i></div>
+<div class=chips>${qs.map((_,k)=>`<button class="chip ${k==i?'cu':a[k]!==null?'d':''}" onclick="go(${k})">${k+1}</button>`).join('')}</div>
+<div class=card><div class=m>Soal ${i+1} dari 10</div><p class=q>${q.q}</p>${q.o.map((t,j)=>`<button class="o ${a[i]===j?'sel':''}" onclick="pick(${j})"><b>${'ABCD'[j]}</b><span>${t}</span></button>`).join('')}</div>`;
+if(cur.warn)h+=`<div class=warn>Masih ada ${10-n} soal yang belum dijawab. Tekan “Selesai & Nilai” sekali lagi jika tetap ingin menilai.</div>`;
+h+=`<div class=bar><button class="btn s" onclick="go(${i-1})" ${i?'':'disabled'}>← Sebelumnya</button>${i<9?`<button class=btn onclick="go(${i+1})">Berikutnya →</button>`:`<button class=btn onclick="fin()">Selesai & Nilai</button>`}</div>
+${i<9?`<div class=row><button class="btn s" onclick="fin()">Selesai & Nilai</button></div>`:''}`;show(h)}
+function fin(){const n=cur.a.filter(x=>x===null).length;if(n&&!cur.warn){cur.warn=1;redraw();return}
+const c=cur.a.filter((x,i)=>x===cur.qs[i].a).length,H=st.get('h')||[],en={s:SUB,p:cur.p,t:Date.now(),sc:c*10,a:cur.a};
+H.unshift(en);st.set('h',H.slice(0,100));st.del('d:'+SUB+cur.p);showRes(en,0)}
+function showRes(en,fromH){const qs=build(en.p),c=en.sc/10,msg=en.sc>=80?'Hebat! Pemahamanmu sudah sangat baik. 🎉':en.sc>=60?'Bagus! Pelajari lagi pembahasan soal yang salah. 👍':'Ayo coba lagi setelah membaca pembahasan di bawah. 💪';
+let h=`<div class=bar><a class=lnk href="#" onclick="home(event)">← Daftar paket</a></div><div class="card sc"><div class=m>${TITLE} · Paket ${en.p}</div><div class=ring style="--v:${en.sc}"><span>${en.sc}</span></div><div>${c} dari 10 soal benar</div><p class=m>${msg}</p>
+<div class=row><button class=btn onclick="redo(${en.p})">Ulangi paket</button>${fromH?`<button class="btn s" onclick="showHist()">Ke riwayat</button>`:`<button class="btn s" onclick="home(event)">Pilih paket lain</button>`}</div></div><h2>Pembahasan</h2>`;
+qs.forEach((q,i)=>{const u=en.a[i],ok=u===q.a;h+=`<div class=card><span class="tag ${ok?'ok':'no'}">${ok?'✓ Benar':u===null?'✗ Tidak dijawab':'✗ Salah'}</span> · Soal ${i+1}<p class=q>${q.q}</p>
+${q.o.map((t,j)=>`<div class="o ${j==q.a?'ok':j===u?'no':''}"><b>${'ABCD'[j]}</b><span>${t}${j==q.a?' (jawaban benar)':j===u?' (jawabanmu)':''}</span></div>`).join('')}
+<div class=ex><b>Pembahasan:</b> ${q.e}</div></div>`});show(h)}
+function home(e){e.preventDefault();if(location.hash.length>1)location.hash='';else showHome()}
+function redo(p){st.del('d:'+SUB+p);if(location.hash=='#'+p)openQ(p);else location.hash=p}
+function revH(i){const x=hist()[i];if(x)showRes(x,1)}
+function clrH(){if(!hw){hw=1;showHist();return}st.set('h',(st.get('h')||[]).filter(x=>x.s!=SUB));hw=0;showHist()}
+function showHist(){const H=hist();let h=`<div class=bar><a class=lnk href="#">← Daftar paket</a></div><h1>Riwayat ${TITLE}</h1><p class=m>Ketuk salah satu untuk melihat kembali pembahasannya.</p>`;
+h+=H.length?H.map((x,i)=>`<button class=hr onclick="revH(${i})"><span><b>Paket ${x.p}</b><br><span class=m>${when(x.t)}</span></span><b style="font-size:1.3rem;color:var(--ac)">${x.sc}</b></button>`).join('')+(hw?`<div class=warn>Semua riwayat subtopik ini akan dihapus. Tekan sekali lagi untuk melanjutkan.</div>`:'')+`<div class=row><button class="btn s" onclick="clrH()">Hapus riwayat</button></div>`:`<div class=card>Belum ada riwayat. Kerjakan satu paket dulu, ya.</div>`;show(h)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
